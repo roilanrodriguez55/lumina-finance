@@ -102,7 +102,7 @@ export const HomeScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
             <Ionicons name="chevron-forward" size={16} color={COLORS.textSecondary} />
           </View>
           <View style={styles.balanceRow}>
-            <Text style={styles.balanceAmount}>
+            <Text style={styles.balanceAmount} numberOfLines={1} adjustsFontSizeToFit>
               {balanceVisible ? formatCurrency(totalNetWorth) : '••••••'}
             </Text>
             <View style={styles.badge}>
@@ -229,14 +229,6 @@ export const HomeScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
           </View>
         </View>
       </ScrollView>
-
-      {/* FAB Add Button */}
-      <TouchableOpacity
-        style={styles.fab}
-        onPress={() => navigation.navigate('Transactions', { addNew: true })}
-      >
-        <Ionicons name="add" size={28} color={COLORS.bg} />
-      </TouchableOpacity>
     </View>
   );
 };
@@ -361,7 +353,7 @@ const styles = StyleSheet.create({
     paddingRight: 24,
   },
   addWalletButton: {
-    width: 80,
+    width: 180,
     height: 160,
     borderRadius: 32,
     backgroundColor: 'rgba(255, 255, 255, 0.05)',
@@ -436,20 +428,5 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     paddingVertical: 30,
   },
-  fab: {
-    position: 'absolute',
-    bottom: 90,
-    right: 24,
-    width: 60,
-    height: 60,
-    borderRadius: 20,
-    backgroundColor: COLORS.accentAmber,
-    justifyContent: 'center',
-    alignItems: 'center',
-    shadowColor: COLORS.accentAmber,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.4,
-    shadowRadius: 8,
-    elevation: 8,
-  },
+
 });

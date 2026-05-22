@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { EXCHANGE_RATES, formatCurrency, COLORS } from '../utils/theme';
 import { Wallet } from '../types';
@@ -7,15 +7,16 @@ import { Wallet } from '../types';
 interface WalletCardProps {
   wallet: Wallet;
   onPress?: () => void;
+  style?: ViewStyle;
 }
 
-export const WalletCard: React.FC<WalletCardProps> = ({ wallet, onPress }) => {
+export const WalletCard: React.FC<WalletCardProps> = ({ wallet, onPress, style }) => {
   const isCrypto = wallet.type === 'crypto';
   const usdValue = wallet.balance * (EXCHANGE_RATES[wallet.currency] || 1);
 
   return (
     <TouchableOpacity
-      style={[styles.card, { backgroundColor: `${wallet.color}15` }]}
+      style={[styles.card, { backgroundColor: `${wallet.color}15` }, style]}
       onPress={onPress}
       activeOpacity={0.8}
     >

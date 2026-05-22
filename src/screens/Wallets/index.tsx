@@ -106,7 +106,7 @@ export const WalletsScreen: React.FC<{ navigation: any }> = ({ navigation }) => 
         <View style={styles.walletsList}>
           {wallets.map(wallet => (
             <View key={wallet.id} style={styles.walletItem}>
-              <WalletCard wallet={wallet} />
+              <WalletCard wallet={wallet} style={{ width: '100%' }} />
               <TouchableOpacity
                 style={styles.deleteButton}
                 onPress={() => handleDeleteWallet(wallet)}
@@ -270,20 +270,22 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
   },
   walletsList: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: 'column',
     gap: 16,
+    alignItems: 'center',
   },
   walletItem: {
+    width: '100%',
+    maxWidth: 500,
     position: 'relative',
   },
   deleteButton: {
     position: 'absolute',
-    top: 8,
-    right: 8,
-    width: 36,
-    height: 36,
-    borderRadius: 12,
+    bottom: 12,
+    right: 12,
+    width: 44,
+    height: 44,
+    borderRadius: 14,
     backgroundColor: 'rgba(248, 113, 113, 0.1)',
     justifyContent: 'center',
     alignItems: 'center',

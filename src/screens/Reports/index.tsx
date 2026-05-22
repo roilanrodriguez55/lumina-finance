@@ -280,10 +280,10 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   chartLabel: {
-    width: 100,
+    width: 90,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 6,
   },
   colorDot: {
     width: 10,

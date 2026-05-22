@@ -3,7 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
-import { View, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import {
   HomeScreen,
@@ -51,10 +51,6 @@ const MainTabs = () => {
             case 'Home':
               iconName = focused ? 'home' : 'home-outline';
               break;
-            case 'Add':
-              iconName = 'add-circle';
-              color = COLORS.accentAmber;
-              break;
             case 'History':
               iconName = focused ? 'time' : 'time-outline';
               break;
@@ -72,17 +68,6 @@ const MainTabs = () => {
         options={{ tabBarLabel: 'Inicio' }}
       />
       <Tab.Screen
-        name="Add"
-        component={PlaceholderScreen}
-        listeners={({ navigation }) => ({
-          tabPress: (e) => {
-            e.preventDefault();
-            navigation.navigate('Transactions', { addNew: true });
-          },
-        })}
-        options={{ tabBarLabel: 'Agregar' }}
-      />
-      <Tab.Screen
         name="History"
         component={TransactionsScreen}
         options={{ tabBarLabel: 'Historial' }}
@@ -90,8 +75,6 @@ const MainTabs = () => {
     </Tab.Navigator>
   );
 };
-
-const PlaceholderScreen = () => <View style={{ backgroundColor: COLORS.bg }} />;
 
 export const AppNavigator = () => {
   return (
