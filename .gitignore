@@ -2,10 +2,9 @@ node_modules
 pnpm-lock.yaml
 .expo
 
-# Android build
-android/app/build/
-android/.gradle/
-android/captures/
+# Android (generado por expo prebuild)
+android/
+
 *.keystore
 *.jks
 
