@@ -16,6 +16,11 @@ interface AppContextType {
   toastMessage: string | null;
   showToast: (message: string) => void;
 
+  // Global Add Transaction Modal
+  showAddTransactionModal: boolean;
+  openAddTransactionModal: () => void;
+  closeAddTransactionModal: () => void;
+
   // Actions
   addTransaction: (data: Omit<Transaction, 'id'>) => Promise<void>;
   deleteTransaction: (id: string, amount: number, walletId: string) => Promise<void>;
@@ -38,6 +43,10 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const [budgets, setBudgets] = useState<Budget[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [showAddTransactionModal, setShowAddTransactionModal] = useState(false);
+
+  const openAddTransactionModal = () => setShowAddTransactionModal(true);
+  const closeAddTransactionModal = () => setShowAddTransactionModal(false);
 
   const showToast = (message: string) => {
     setToastMessage(message);
@@ -109,9 +118,12 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       showToast('No puedes eliminar tu única billetera activa.');
       return;
     }
-    await db.deleteWallet(id);
-    await refreshData();
-    showToast('Cuenta eliminada.');
+    try {
+      await db.deleteWallet(id);
+      await refreshData();
+    } catch (error) {
+      console.error('Error deleting wallet:', error);
+    }
   };
 
   const updateWalletBalance = async (walletId: string, amount: number) => {
@@ -184,6 +196,9 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         isLoading,
         toastMessage,
         showToast,
+        showAddTransactionModal,
+        openAddTransactionModal,
+        closeAddTransactionModal,
         addTransaction,
         deleteTransaction,
         addWallet,

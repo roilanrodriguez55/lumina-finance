@@ -119,6 +119,7 @@ export const updateWallet = async (wallet: Wallet): Promise<void> => {
 export const deleteWallet = async (id: string): Promise<void> => {
   if (!db) return;
   await db.runAsync('DELETE FROM transactions WHERE walletId = ?', [id]);
+  await db.runAsync('DELETE FROM goals WHERE walletId = ?', [id]);
   await db.runAsync('DELETE FROM wallets WHERE id = ?', [id]);
 };
 

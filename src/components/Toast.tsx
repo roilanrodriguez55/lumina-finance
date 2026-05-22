@@ -34,7 +34,7 @@ export const Toast: React.FC<ToastProps> = ({ message, duration = 3000, onDismis
 const styles = StyleSheet.create({
   container: {
     position: 'absolute',
-    top: 60,
+    bottom: 100,
     left: 20,
     right: 20,
     zIndex: 100,

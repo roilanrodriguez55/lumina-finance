@@ -37,6 +37,17 @@ export const HomeScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
     return map;
   }, [transactions, wallets]);
 
+  const totalGoalCurrent = useMemo(() => goals.reduce((acc, g) => acc + g.current, 0), [goals]);
+  const totalGoalTarget = useMemo(() => goals.reduce((acc, g) => acc + g.target, 0), [goals]);
+  const goalProgress = totalGoalTarget > 0 ? (totalGoalCurrent / totalGoalTarget) * 100 : 0;
+
+  const totalBudgetLimit = useMemo(() => budgets.reduce((acc, b) => acc + b.limit, 0), [budgets]);
+  const totalBudgetSpent = useMemo(
+    () => budgets.reduce((acc, b) => acc + (budgetSpentMap[b.category] || 0), 0),
+    [budgets, budgetSpentMap]
+  );
+  const budgetProgress = totalBudgetLimit > 0 ? (totalBudgetSpent / totalBudgetLimit) * 100 : 0;
+
   const recentTransactions = transactions.slice(0, 5);
 
   const onRefresh = async () => {
@@ -154,25 +165,23 @@ export const HomeScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
                 <Text style={styles.gridCardLabel}>AHORRO</Text>
               </View>
               <Text style={styles.gridCardName}>
-                {goals[0]?.name || 'Sin metas'}
+                {goals.length > 0 ? `${goals.length} metas` : 'Sin metas'}
               </Text>
               <Text style={styles.gridCardValue}>
-                {goals[0] ? formatCurrency(goals[0].current) : '$0'}
+                {goals.length > 0 ? formatCurrency(totalGoalCurrent) : '$0'}
               </Text>
               <View style={styles.progressBar}>
                 <View
                   style={[
                     styles.progressFill,
-                    {
-                      width: goals[0]
-                        ? `${Math.min((goals[0].current / goals[0].target) * 100, 100)}%`
-                        : '0%',
-                    },
+                    { width: `${Math.min(goalProgress, 100)}%` },
                   ]}
                 />
               </View>
               <Text style={styles.progressText}>
-                {goals[0] ? `${Math.round((goals[0].current / goals[0].target) * 100)}%` : '0%'}
+                {goals.length > 0
+                  ? `${formatCurrency(totalGoalCurrent)} de ${formatCurrency(totalGoalTarget)}`
+                  : '0%'}
               </Text>
             </TouchableOpacity>
           </GlassCard>
@@ -188,22 +197,25 @@ export const HomeScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
                 <Text style={styles.gridCardLabel}>PRESUPUESTO</Text>
               </View>
               <Text style={styles.gridCardName}>
-                {budgets[0]?.category || 'Sin límites'}
+                {budgets.length > 0 ? `${budgets.length} presupuestos` : 'Sin límites'}
               </Text>
               <Text style={styles.gridCardValue}>
-                {budgets[0] ? `$${budgets[0].limit}` : '$0'}
+                {budgets.length > 0 ? formatCurrency(totalBudgetSpent) : '$0'}
               </Text>
               <View style={styles.progressBar}>
                 <View
                   style={[
                     styles.progressFill,
-                    { width: '50%', backgroundColor: '#A3E635' },
+                    {
+                      width: `${Math.min(budgetProgress, 100)}%`,
+                      backgroundColor: budgetProgress > 100 ? '#F87171' : '#A3E635',
+                    },
                   ]}
                 />
               </View>
               <Text style={styles.progressText}>
-                {budgets[0]
-                  ? `$${(budgetSpentMap[budgets[0].category] || 0).toFixed(0)} gastado`
+                {budgets.length > 0
+                  ? `${formatCurrency(totalBudgetSpent)} de ${formatCurrency(totalBudgetLimit)}`
                   : 'Sin datos'}
               </Text>
             </TouchableOpacity>

@@ -3,7 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet } from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
 
 import {
   HomeScreen,
@@ -15,6 +15,7 @@ import {
   SettingsScreen,
 } from '../screens';
 import { COLORS } from '../utils/theme';
+import { useApp } from '../context/AppContext';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -34,6 +35,19 @@ const screensWithBack = {
   Settings: 'settings',
 };
 
+const PlaceholderScreen = () => <View style={{ flex: 1, backgroundColor: COLORS.bg }} />;
+
+const AddTabButton: React.FC = () => {
+  const { openAddTransactionModal } = useApp();
+  return (
+    <View style={styles.addButtonWrapper}>
+      <TouchableOpacity style={styles.addButton} onPress={openAddTransactionModal} activeOpacity={0.8}>
+        <Ionicons name="add" size={32} color={COLORS.bg} />
+      </TouchableOpacity>
+    </View>
+  );
+};
+
 const MainTabs = () => {
   return (
     <Tab.Navigator
@@ -44,7 +58,7 @@ const MainTabs = () => {
         tabBarInactiveTintColor: COLORS.textSecondary,
         tabBarShowLabel: true,
         tabBarLabelStyle: styles.tabBarLabel,
-        tabBarIcon: ({ focused, color, size }) => {
+        tabBarIcon: ({ focused, color }) => {
           let iconName: keyof typeof Ionicons.glyphMap;
 
           switch (route.name) {
@@ -66,6 +80,14 @@ const MainTabs = () => {
         name="Home"
         component={HomeScreen}
         options={{ tabBarLabel: 'Inicio' }}
+      />
+      <Tab.Screen
+        name="Add"
+        component={PlaceholderScreen}
+        options={{
+          tabBarLabel: '',
+          tabBarButton: () => <AddTabButton />,
+        }}
       />
       <Tab.Screen
         name="History"
@@ -114,5 +136,24 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: '700',
     marginTop: 4,
+  },
+  addButtonWrapper: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: -28,
+  },
+  addButton: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: COLORS.accentAmber,
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: COLORS.accentAmber,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.4,
+    shadowRadius: 8,
+    elevation: 8,
   },
 });
