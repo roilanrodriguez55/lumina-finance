@@ -146,7 +146,7 @@ interface AddTransactionModalProps {
 }
 
 export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({ visible, onClose }) => {
-  const { wallets, addTransaction, addTransfer } = useApp();
+  const { wallets, addTransaction, addTransfer, showToast } = useApp();
   const overlayOpacity = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(SCREEN_HEIGHT)).current;
   const panY = useRef(new Animated.Value(0)).current;
@@ -279,33 +279,38 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({ visibl
       return;
     }
 
-    const date = new Date().toISOString();
+    try {
+      const date = new Date().toISOString();
 
-    if (type === 'transfer') {
-      await addTransfer({
-        sourceWalletId: walletId,
-        targetWalletId,
-        amount: parsedAmount,
-        description: description.trim(),
-        category: category as CategoryId,
-        date,
-      });
-    } else {
-      await addTransaction({
-        description: description.trim(),
-        amount: type === 'expense' ? -parsedAmount : parsedAmount,
-        category: category as CategoryId,
-        date,
-        walletId,
-        type,
-      });
+      if (type === 'transfer') {
+        await addTransfer({
+          sourceWalletId: walletId,
+          targetWalletId,
+          amount: parsedAmount,
+          description: description.trim(),
+          category: category as CategoryId,
+          date,
+        });
+      } else {
+        await addTransaction({
+          description: description.trim(),
+          amount: type === 'expense' ? -parsedAmount : parsedAmount,
+          category: category as CategoryId,
+          date,
+          walletId,
+          type,
+        });
+      }
+
+      setAmount('');
+      setDescription('');
+      setDescHeight(80);
+      setErrors({});
+      onClose();
+    } catch (e) {
+      console.error('Error creating transaction:', e);
+      showToast('Error al crear la transacción');
     }
-
-    setAmount('');
-    setDescription('');
-    setDescHeight(80);
-    setErrors({});
-    onClose();
   };
 
   return (
@@ -335,7 +340,7 @@ export const AddTransactionModal: React.FC<AddTransactionModalProps> = ({ visibl
             </TouchableOpacity>
           </View>
 
-          <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+          <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="always" contentContainerStyle={styles.scrollFormContent}>
             <Text style={styles.label}>TIPO</Text>
             <View style={styles.typeRow}>
               {TRANSACTION_TYPES.map(t => (
@@ -423,6 +428,7 @@ const styles = StyleSheet.create({
   },
   overlayPressable: {
     ...StyleSheet.absoluteFill,
+    zIndex: 1,
   },
   overlayBg: {
     ...StyleSheet.absoluteFill,
@@ -435,6 +441,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     paddingBottom: 40,
     maxHeight: '90%',
+    zIndex: 2,
   },
   dragZone: {
     width: '100%',
@@ -527,6 +534,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 10,
     paddingRight: 24,
+  },
+  scrollFormContent: {
+    paddingBottom: 20,
   },
   emptyWalletText: {
     fontSize: 13,
