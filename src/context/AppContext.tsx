@@ -23,6 +23,14 @@ interface AppContextType {
 
   // Actions
   addTransaction: (data: Omit<Transaction, 'id'>) => Promise<void>;
+  addTransfer: (data: {
+    sourceWalletId: string;
+    targetWalletId: string;
+    amount: number;
+    description: string;
+    category: CategoryId;
+    date: string;
+  }) => Promise<void>;
   deleteTransaction: (id: string, amount: number, walletId: string) => Promise<void>;
   addWallet: (wallet: Omit<Wallet, 'id'>) => Promise<void>;
   deleteWallet: (id: string) => Promise<void>;
@@ -91,6 +99,43 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
     await refreshData();
     showToast('Transacción registrada.');
+  };
+
+  const addTransfer = async (data: {
+    sourceWalletId: string;
+    targetWalletId: string;
+    amount: number;
+    description: string;
+    category: CategoryId;
+    date: string;
+  }) => {
+    const sourceWallet = wallets.find(w => w.id === data.sourceWalletId);
+    const targetWallet = wallets.find(w => w.id === data.targetWalletId);
+    if (!sourceWallet || !targetWallet) return;
+
+    await db.addTransaction({
+      description: `Transferencia → ${targetWallet.name}: ${data.description}`,
+      amount: -data.amount,
+      category: data.category,
+      date: data.date,
+      walletId: data.sourceWalletId,
+      type: 'transfer',
+    });
+
+    await db.addTransaction({
+      description: `Transferencia ← ${sourceWallet.name}: ${data.description}`,
+      amount: data.amount,
+      category: data.category,
+      date: data.date,
+      walletId: data.targetWalletId,
+      type: 'transfer',
+    });
+
+    await db.updateWallet({ ...sourceWallet, balance: sourceWallet.balance - data.amount });
+    await db.updateWallet({ ...targetWallet, balance: targetWallet.balance + data.amount });
+
+    await refreshData();
+    showToast('Transferencia realizada.');
   };
 
   const deleteTransaction = async (id: string, amount: number, walletId: string) => {
@@ -200,6 +245,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         openAddTransactionModal,
         closeAddTransactionModal,
         addTransaction,
+        addTransfer,
         deleteTransaction,
         addWallet,
         deleteWallet,
