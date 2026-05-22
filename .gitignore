@@ -1,3 +1,13 @@
 node_modules
 pnpm-lock.yaml
 .expo
+
+# Android build
+android/app/build/
+android/.gradle/
+android/captures/
+*.keystore
+*.jks
+
+# Build config (no contiene contraseñas pero sí datos del proyecto)
+android-build-config.json
