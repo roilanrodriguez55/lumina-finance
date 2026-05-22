@@ -11,7 +11,7 @@ export default function App() {
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: COLORS.bg }}>
       <SafeAreaProvider>
         <AppProvider>
-          <StatusBar style="light" backgroundColor={COLORS.bg} />
+          <StatusBar style="light" />
           <AppNavigator />
         </AppProvider>
       </SafeAreaProvider>

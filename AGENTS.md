@@ -2,7 +2,7 @@
 
 ## Stack
 
-- **Expo SDK 52** / React Native 0.76.5, TypeScript strict, pnpm
+- **Expo SDK 56** / React Native 0.85.3, TypeScript 6.0 strict, pnpm
 - **Local SQLite** via `expo-sqlite` — no backend
 - **react-native-reanimated** + **react-native-gesture-handler** + **react-navigation** (native-stack + bottom-tabs)
 - **Dark theme only** (`userInterfaceStyle: "dark"`), glass-morphism design
@@ -26,7 +26,7 @@ No lint / test / typecheck scripts exist.
 - `src/types/index.ts` — all domain types: `Wallet`, `Transaction`, `Goal`, `Budget`, `CategoryId`, etc.
 - `src/utils/theme.ts` — `COLORS`, `CATEGORIES`, `EXCHANGE_RATES`, `formatCurrency`, `formatDate`
 - Path alias `@/*` → `src/*` (handled by `babel-preset-expo` from tsconfig, no extra plugin)
-- `babel.config.js`: `react-native-reanimated/plugin` **must be last** in plugins array
+- `babel.config.js`: can be minimal — `babel-preset-expo` alone is sufficient (Reanimated + Worklets plugins auto-configured by preset)
 
 ## Conventions
 

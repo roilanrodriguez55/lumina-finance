@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Transaction, COLORS, CATEGORIES } from '../utils/theme';
+import { COLORS, CATEGORIES } from '../utils/theme';
+import { Transaction } from '../types';
 
 interface TransactionItemProps {
   transaction: Transaction;

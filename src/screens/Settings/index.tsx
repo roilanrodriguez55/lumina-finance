@@ -6,10 +6,10 @@ import {
   ScrollView,
   TouchableOpacity,
   Alert,
-  Share,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
+import * as Sharing from 'expo-sharing';
 import { useApp } from '../../context/AppContext';
 import { GlassCard, Toast } from '../../components';
 import { COLORS } from '../../utils/theme';
@@ -27,7 +27,7 @@ export const SettingsScreen: React.FC<{ navigation: any }> = ({ navigation }) =>
 
       await FileSystem.writeAsStringAsync(filePath, jsonString);
 
-      await Share.shareAsync(filePath, {
+      await Sharing.shareAsync(filePath, {
         mimeType: 'application/json',
         dialogTitle: 'Exportar datos de Lumina',
       });

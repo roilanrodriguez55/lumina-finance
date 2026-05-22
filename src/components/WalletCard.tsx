@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Wallet, EXCHANGE_RATES, formatCurrency, COLORS } from '../utils/theme';
+import { EXCHANGE_RATES, formatCurrency, COLORS } from '../utils/theme';
+import { Wallet } from '../types';
 
 interface WalletCardProps {
   wallet: Wallet;
